@@ -13,7 +13,7 @@ import type { Borrador, EstadoIntegraciones } from '../lib/types'
 
 const TELEFONO_DEMO = '51900000001'
 
-const SUGERENCIAS = ['Hola', 'carta', 'Quiero 2 pollo entero y 1 inca kola', 'Pago con yape, adelanto del 50%', 'resumen']
+const SUGERENCIAS = ['Hola', 'pollo', '¿Qué me recomiendas?', 'Quiero 2 pollo entero y 1 inca kola', 'Algo para tomar', 'Pago con yape, adelanto del 50%', 'resumen']
 
 const UBICACIONES = [
   { label: 'Cerca (Miraflores)', latitud: -12.1225, longitud: -77.0301, direccion: 'Av. Larco 345, Miraflores' },
@@ -22,7 +22,7 @@ const UBICACIONES = [
 
 const SERVICIOS: Record<keyof EstadoIntegraciones['servicios'], string> = {
   whatsapp: 'WhatsApp Cloud API',
-  openai: 'OpenAI gpt-4o-mini',
+  ia: 'Asistente IA (Gemini)',
   google_maps: 'Google Maps Routes',
 }
 
@@ -275,7 +275,7 @@ export function SimuladorPage() {
               <h2 className="font-heading font-bold text-slate-900">Integraciones</h2>
               <p className="mt-1 text-sm text-slate-500">
                 {integraciones.modo_global_simulado
-                  ? 'INTEGRATIONS_MOCK=true: todo corre simulado, nada sale a Meta, OpenAI ni Google.'
+                  ? 'INTEGRATIONS_MOCK=true: WhatsApp y Maps corren simulados. El asistente IA usa el LLM real si tiene su clave.'
                   : 'Cada servicio usa su API real cuando tiene sus claves.'}
               </p>
               <ul className="mt-3 space-y-2">

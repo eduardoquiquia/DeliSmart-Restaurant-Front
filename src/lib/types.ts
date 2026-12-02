@@ -193,7 +193,7 @@ export type Conversacion = {
 
 export type EstadoIntegraciones = {
   modo_global_simulado: boolean
-  servicios: Record<'whatsapp' | 'openai' | 'google_maps', { simulado: boolean; claves_faltantes: string[] }>
+  servicios: Record<'whatsapp' | 'ia' | 'google_maps', { simulado: boolean; claves_faltantes: string[] }>
 }
 
 export type Simulacion = {
