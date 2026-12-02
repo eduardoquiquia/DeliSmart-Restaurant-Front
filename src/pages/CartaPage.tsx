@@ -62,7 +62,7 @@ function PlatoModal({ plato, categorias, onClose }: { plato: Plato | null; categ
         <div className="sm:col-span-2">
           <div className="flex items-center justify-between gap-3">
             <span className="text-sm font-semibold text-slate-700">Imagen</span>
-            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="tablist">
+            <div className="inline-flex rounded-xl bg-canvas p-0.5 text-xs font-semibold" role="tablist">
               {(['url', 'archivo'] as const).map((modo) => (
                 <button
                   key={modo}
@@ -93,7 +93,7 @@ function PlatoModal({ plato, categorias, onClose }: { plato: Plato | null; categ
               <input
                 type="file"
                 accept="image/*"
-                className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-red-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand"
+                className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-soft file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand"
                 onChange={(e) => setImagen(e.target.files?.[0] ?? null)}
               />
             )}
@@ -135,7 +135,7 @@ function CategoriasModal({ categorias, onClose }: { categorias: Categoria[]; onC
 
   return (
     <Modal title="Categorías" subtitle="Ordenan la carta que ve el cliente por WhatsApp." onClose={onClose}>
-      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-200">
+      <ul className="divide-y divide-slate-100 rounded-xl border border-slate-100">
         {categorias.map((categoria) => (
           <li key={categoria.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
             <span>
@@ -225,7 +225,7 @@ export function CartaPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Buscar plato"
             aria-label="Buscar plato"
-            className="w-full rounded-xl border border-slate-200 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
+            className="w-full rounded-xl border border-slate-100 bg-white py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           />
         </div>
       </div>
@@ -240,7 +240,7 @@ export function CartaPage() {
             <div className={`grid gap-4 sm:grid-cols-2 xl:grid-cols-3 ${platos.isPlaceholderData ? 'opacity-60' : ''}`}>
               {data.map((plato) => (
                 <article key={plato.id} className={`flex overflow-hidden ${cardClass} ${plato.disponible ? '' : 'opacity-70'}`}>
-                  <div className="flex w-28 shrink-0 items-center justify-center bg-slate-50 text-slate-300">
+                  <div className="flex w-28 shrink-0 items-center justify-center bg-canvas text-slate-300">
                     {plato.image_url || plato.imagen ? <img src={plato.image_url || plato.imagen || ''} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-8" />}
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col p-4">

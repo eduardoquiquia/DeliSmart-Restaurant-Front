@@ -23,7 +23,7 @@ export function DataTable<T>({ columns, rows, rowKey, emptyMessage, dimmed }: Da
     <div className={`overflow-x-auto transition-opacity ${dimmed ? 'opacity-60' : ''}`}>
       <table className="w-full text-left text-sm">
         <thead>
-          <tr className="border-b border-slate-200 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+          <tr className="border-b border-slate-100 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
             {columns.map((column) => (
               <th
                 key={column.header}

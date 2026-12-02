@@ -15,7 +15,7 @@ export function LicenseBlockedPage() {
     <div className="flex min-h-svh flex-col items-center justify-center px-4 py-12">
       <Logo />
       <div className={`mt-8 w-full max-w-md p-8 text-center ${cardClass}`}>
-        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-red-50 text-brand">
+        <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-brand-soft text-brand">
           <LockIcon className="size-7" />
         </span>
         <h1 className="mt-5 text-2xl font-extrabold tracking-tight text-slate-900">Panel bloqueado</h1>
@@ -23,7 +23,7 @@ export function LicenseBlockedPage() {
           {licencia?.motivo || 'La licencia de tu pollería no está activa.'} Mientras tanto, el asistente de WhatsApp
           tampoco atiende pedidos.
         </p>
-        <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 text-left text-sm">
+        <dl className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-canvas p-4 text-left text-sm">
           <div>
             <dt className="text-xs text-slate-500">Estado</dt>
             <dd className="font-semibold text-slate-900">{licencia ? ESTADOS[licencia.estado] : '—'}</dd>

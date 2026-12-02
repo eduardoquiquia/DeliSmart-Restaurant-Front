@@ -132,7 +132,7 @@ export function SimuladorPage() {
                   type="button"
                   onClick={() => send({ tipo: 'texto', texto: sugerencia })}
                   disabled={enviar.isPending}
-                  className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                  className="shrink-0 rounded-full border border-slate-100 bg-white px-3 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
                 >
                   {sugerencia}
                 </button>
@@ -247,7 +247,7 @@ export function SimuladorPage() {
               ))}
             </ul>
             {(borrador.items?.length ?? 0) > 0 && (
-              <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-200 text-sm">
+              <ul className="mt-4 divide-y divide-slate-100 rounded-xl border border-slate-100 text-sm">
                 {borrador.items!.map((item) => (
                   <li key={item.plato_id} className="flex justify-between px-3 py-2">
                     <span>
@@ -280,7 +280,7 @@ export function SimuladorPage() {
               </p>
               <ul className="mt-3 space-y-2">
                 {Object.entries(integraciones.servicios).map(([key, servicio]) => (
-                  <li key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm">
+                  <li key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-canvas px-3 py-2.5 text-sm">
                     <span className="font-semibold text-slate-800">{SERVICIOS[key as keyof typeof SERVICIOS]}</span>
                     <span className="flex items-center gap-2">
                       {servicio.claves_faltantes.length > 0 && (

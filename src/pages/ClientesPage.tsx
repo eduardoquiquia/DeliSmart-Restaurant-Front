@@ -113,7 +113,7 @@ export function ClientesPage() {
         </button>
       </div>
       <section className={cardClass}>
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 p-4">
           <div className="relative min-w-48 flex-1">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -125,11 +125,11 @@ export function ClientesPage() {
               }}
               placeholder="Nombre, teléfono o dirección"
               aria-label="Buscar clientes"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white"
+              className="w-full rounded-xl border border-slate-100 bg-canvas py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white"
             />
           </div>
           <select
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm"
             aria-label="Ordenar"
             value={ordering}
             onChange={(e) => setOrdering(e.target.value)}
@@ -144,7 +144,7 @@ export function ClientesPage() {
           {(data) => (
             <>
               <DataTable columns={columns} rows={data.results} rowKey={(c) => c.id} emptyMessage="No hay clientes." dimmed={clientes.isPlaceholderData} />
-              <div className="flex items-center justify-between border-t border-slate-200 px-6 py-3 text-sm text-slate-500">
+              <div className="flex items-center justify-between border-t border-slate-100 px-6 py-3 text-sm text-slate-500">
                 <span>{data.count} clientes</span>
                 <div className="flex gap-2">
                   <button type="button" className={`${secondaryButtonClass} !px-3 !py-1.5`} disabled={!data.previous} onClick={() => setPage(page - 1)}>

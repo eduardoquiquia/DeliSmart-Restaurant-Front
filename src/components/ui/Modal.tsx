@@ -35,7 +35,7 @@ export function Modal({ title, subtitle, onClose, children, size = 'md' }: Modal
             type="button"
             onClick={() => dialogRef.current?.close()}
             aria-label="Cerrar"
-            className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
+            className="rounded-lg p-1 text-slate-500 hover:bg-canvas"
           >
             <CloseIcon />
           </button>

@@ -26,7 +26,7 @@ function Panel({ conversacion }: { conversacion: Conversacion }) {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 p-4">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4">
         <div className="min-w-0">
           <p className="truncate font-heading font-bold text-slate-900">{conversacion.cliente_nombre || formatPhone(conversacion.telefono)}</p>
           <p className="text-xs text-slate-500">
@@ -52,13 +52,13 @@ function Panel({ conversacion }: { conversacion: Conversacion }) {
         </div>
       </header>
       <ChatThread mensajes={mensajes.data ?? []} className="min-h-80 flex-1 rounded-none" />
-      <form onSubmit={handleSubmit} className="flex gap-2 border-t border-slate-200 p-3">
+      <form onSubmit={handleSubmit} className="flex gap-2 border-t border-slate-100 p-3">
         <input
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder={bot ? 'Escribe para tomar el chat (pausa al asistente)…' : 'Escribe una respuesta…'}
           aria-label="Mensaje"
-          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-sm outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+          className="flex-1 rounded-xl border border-slate-100 bg-canvas px-3 py-2.5 text-sm outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
         />
         <button type="submit" className={`${primaryButtonClass} !py-2.5`} disabled={responder.isPending} aria-label="Enviar">
           <SendIcon className="size-4" />
@@ -80,7 +80,7 @@ export function ConversacionesPage() {
     <>
       <PageHeader eyebrow="WhatsApp" title="Conversaciones" subtitle="Chats con tus clientes, atendidos por el asistente IA o por tu equipo." />
       <div className={`grid overflow-hidden lg:h-[calc(100svh-15rem)] lg:grid-cols-[20rem_minmax(0,1fr)] ${cardClass}`}>
-        <aside className="flex min-h-0 flex-col border-b border-slate-200 lg:border-r lg:border-b-0">
+        <aside className="flex min-h-0 flex-col border-b border-slate-100 lg:border-r lg:border-b-0">
           <div className="relative p-3">
             <SearchIcon className="pointer-events-none absolute top-1/2 left-6 size-4 -translate-y-1/2 text-slate-400" />
             <input
@@ -89,7 +89,7 @@ export function ConversacionesPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar cliente o teléfono"
               aria-label="Buscar conversaciones"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white"
+              className="w-full rounded-xl border border-slate-100 bg-canvas py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white"
             />
           </div>
           <ul className="max-h-80 flex-1 overflow-y-auto lg:max-h-none">
@@ -99,7 +99,7 @@ export function ConversacionesPage() {
                   type="button"
                   onClick={() => setSelected(c.id)}
                   className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
-                    activa?.id === c.id ? 'bg-red-50/70' : 'hover:bg-slate-50'
+                    activa?.id === c.id ? 'bg-brand-soft/70' : 'hover:bg-slate-50'
                   }`}
                 >
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-xs font-bold text-emerald-700">

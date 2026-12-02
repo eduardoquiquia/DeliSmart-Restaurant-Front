@@ -48,11 +48,11 @@ export function ReportesPage() {
         </div>
         <label className="flex items-center gap-2 text-sm text-slate-600">
           Desde
-          <input type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5" />
+          <input type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className="rounded-lg border border-slate-100 px-3 py-1.5" />
         </label>
         <label className="flex items-center gap-2 text-sm text-slate-600">
           Hasta
-          <input type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className="rounded-lg border border-slate-200 px-3 py-1.5" />
+          <input type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className="rounded-lg border border-slate-100 px-3 py-1.5" />
         </label>
       </div>
 

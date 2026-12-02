@@ -126,7 +126,7 @@ function MovimientoModal({ insumo, onClose }: { insumo: Insumo; onClose: () => v
         <FormError message={registrar.error ? errorMessage(registrar.error) : null} />
       </div>
       <h3 className="mt-6 mb-2 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">Últimos movimientos</h3>
-      <ul className="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-200 text-sm">
+      <ul className="max-h-64 divide-y divide-slate-100 overflow-y-auto rounded-xl border border-slate-100 text-sm">
         {(movimientos.data ?? []).map((m) => (
           <li key={m.id} className="flex items-center justify-between gap-3 px-3 py-2">
             <span>
@@ -210,7 +210,7 @@ export function InventarioPage() {
       )}
 
       <section className={cardClass}>
-        <div className="flex items-center gap-3 border-b border-slate-200 p-4">
+        <div className="flex items-center gap-3 border-b border-slate-100 p-4">
           <label className="flex items-center gap-2 text-sm font-semibold text-slate-700">
             <input type="checkbox" className="size-4 accent-brand" checked={soloAlertas} onChange={(e) => setSoloAlertas(e.target.checked)} />
             Solo alertas

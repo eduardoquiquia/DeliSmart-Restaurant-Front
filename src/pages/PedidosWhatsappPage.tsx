@@ -21,7 +21,7 @@ function PedidoCard({ pedido, selected, onSelect }: { pedido: Pedido; selected: 
       onClick={onSelect}
       aria-pressed={selected}
       className={`w-full rounded-xl border p-4 text-left transition-colors ${
-        selected ? 'border-brand bg-red-50/60 ring-2 ring-brand/15' : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+        selected ? 'border-brand bg-brand-soft/60 ring-2 ring-brand/15' : 'border-slate-100 bg-white hover:border-slate-300 hover:bg-slate-50'
       }`}
     >
       <div className="flex items-start justify-between gap-2">

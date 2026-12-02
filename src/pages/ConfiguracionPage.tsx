@@ -121,7 +121,7 @@ function Formulario({ restaurante }: { restaurante: Restaurante }) {
         {integraciones.data && (
           <ul className="space-y-2 sm:col-span-2">
             {Object.entries(integraciones.data.servicios).map(([key, servicio]) => (
-              <li key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-slate-50 px-3 py-2.5 text-sm">
+              <li key={key} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-canvas px-3 py-2.5 text-sm">
                 <span className="font-semibold text-slate-800">{{ whatsapp: 'Meta WhatsApp Cloud API', openai: 'OpenAI', google_maps: 'Google Maps Routes' }[key]}</span>
                 <span className="flex items-center gap-2">
                   {servicio.claves_faltantes.length > 0 && <span className="text-[11px] text-slate-500">Falta {servicio.claves_faltantes.join(', ')}</span>}
@@ -134,7 +134,7 @@ function Formulario({ restaurante }: { restaurante: Restaurante }) {
       </Section>
 
       {!readOnly && (
-        <div className="sticky bottom-4 flex items-center justify-end gap-3 rounded-2xl border border-slate-200 bg-white/90 p-3 shadow-lg backdrop-blur">
+        <div className="sticky bottom-4 flex items-center justify-end gap-3 rounded-2xl border border-slate-100 bg-white/90 p-3 shadow-lg backdrop-blur">
           <div className="flex-1">
             <FormError message={update.error ? errorMessage(update.error) : null} />
             {saved && (

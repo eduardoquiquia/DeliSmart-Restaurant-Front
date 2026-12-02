@@ -19,12 +19,12 @@ export function Header({ onOpenMenu, pendingWhatsapp }: { onOpenMenu: () => void
   const canSeeOrders = profile?.rol === 'admin' || profile?.rol === 'cajero'
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-slate-200 bg-white px-4 sm:px-6">
+    <header className="sticky top-0 z-20 flex h-20 items-center gap-3 bg-canvas/90 px-4 backdrop-blur sm:px-6 lg:px-8">
       <button
         type="button"
         onClick={onOpenMenu}
         aria-label="Abrir menú"
-        className="rounded-lg p-1.5 text-slate-600 hover:bg-slate-100 lg:hidden"
+        className="rounded-lg p-1.5 text-slate-600 hover:bg-canvas lg:hidden"
       >
         <MenuIcon />
       </button>
@@ -48,19 +48,19 @@ export function Header({ onOpenMenu, pendingWhatsapp }: { onOpenMenu: () => void
           <Link
             to="/pedidos-whatsapp"
             aria-label={`${pendingWhatsapp} pedidos de WhatsApp por validar`}
-            className="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="relative rounded-full bg-white p-2.5 text-slate-500 shadow-sm hover:text-brand"
           >
             <BellIcon />
             {pendingWhatsapp > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white ring-2 ring-white">
+              <span className="absolute -top-0.5 -right-0.5 flex min-w-5 items-center justify-center rounded-full bg-brand px-1 text-[11px] font-bold text-white ring-2 ring-canvas">
                 {pendingWhatsapp}
               </span>
             )}
           </Link>
         )}
-        <span className="hidden h-8 w-px bg-slate-200 sm:block" />
+        <span className="hidden h-8 w-px bg-slate-300/60 sm:block" />
         <span className="flex items-center gap-2.5">
-          <span className="flex size-9 items-center justify-center rounded-full bg-red-100 text-xs font-bold text-brand">
+          <span className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-xs font-bold text-brand">
             {initials(name)}
           </span>
           <span className="hidden leading-tight md:block">
@@ -73,7 +73,7 @@ export function Header({ onOpenMenu, pendingWhatsapp }: { onOpenMenu: () => void
           onClick={logout}
           aria-label="Cerrar sesión"
           title="Cerrar sesión"
-          className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+          className="rounded-full bg-white p-2.5 text-slate-500 shadow-sm hover:text-brand"
         >
           <LogoutIcon />
         </button>

@@ -2,7 +2,9 @@
 
 @theme {
   --color-brand: #e53935;
-  --color-brand-dark: #d32f2f;
+  --color-brand-dark: #c62828;
+  --color-brand-soft: #fdecec;
+  --color-canvas: #f4f5f7;
   --color-success: #10b981;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-heading: "Manrope", ui-sans-serif, system-ui, sans-serif;
@@ -16,7 +18,8 @@
   }
 
   body {
-    background: #f9fafb;
+    background: var(--color-canvas);
+    color: #0f172a;
   }
 
   button:not(:disabled) {

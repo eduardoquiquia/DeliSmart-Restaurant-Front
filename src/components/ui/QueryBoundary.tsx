@@ -15,7 +15,7 @@ export function QueryBoundary<T>({ query, skeleton, children }: QueryBoundaryPro
   if (query.isError) {
     return (
       <div role="alert" className="flex flex-col items-center gap-3 px-6 py-12 text-center">
-        <span className="flex size-11 items-center justify-center rounded-xl bg-red-50 text-brand">
+        <span className="flex size-11 items-center justify-center rounded-xl bg-brand-soft text-brand">
           <AlertIcon />
         </span>
         <p className="text-sm font-medium text-slate-900">{errorMessage(query.error)}</p>
@@ -32,7 +32,7 @@ export function TableSkeleton() {
   return (
     <div aria-label="Cargando" className="animate-pulse space-y-3 p-6">
       {[0, 1, 2, 3].map((row) => (
-        <div key={row} className="h-9 rounded-lg bg-slate-100" />
+        <div key={row} className="h-9 rounded-xl bg-canvas" />
       ))}
     </div>
   )

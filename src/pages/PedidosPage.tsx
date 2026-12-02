@@ -90,7 +90,7 @@ function NuevoPedidoModal({ onClose }: { onClose: () => void }) {
             </button>
           </div>
           {items.length > 0 && (
-            <ul className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-200">
+            <ul className="mt-3 divide-y divide-slate-100 rounded-xl border border-slate-100">
               {items.map((item) => {
                 const plato = disponibles.find((p) => p.id === item.plato)
                 return (
@@ -217,7 +217,7 @@ export function PedidosPage() {
       </div>
 
       <section className={cardClass}>
-        <div className="flex flex-wrap items-center gap-3 border-b border-slate-200 p-4">
+        <div className="flex flex-wrap items-center gap-3 border-b border-slate-100 p-4">
           <form
             role="search"
             className="relative min-w-48 flex-1"
@@ -234,11 +234,11 @@ export function PedidosPage() {
               onBlur={() => update({ search })}
               placeholder="N.º de pedido, cliente o teléfono"
               aria-label="Buscar pedidos"
-              className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
+              className="w-full rounded-xl border border-slate-100 bg-canvas py-2 pr-3 pl-9 text-sm outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand/20"
             />
           </form>
           <select
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm"
             aria-label="Estado"
             value={filters.estado ?? ''}
             onChange={(e) => update({ estado: e.target.value as EstadoPedido | '' })}
@@ -251,7 +251,7 @@ export function PedidosPage() {
             ))}
           </select>
           <select
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm"
             aria-label="Origen"
             value={filters.origen ?? ''}
             onChange={(e) => update({ origen: e.target.value as PedidoFilters['origen'] })}
@@ -263,14 +263,14 @@ export function PedidosPage() {
           <input
             type="date"
             aria-label="Desde"
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm"
             value={filters.desde ?? ''}
             onChange={(e) => update({ desde: e.target.value })}
           />
           <input
             type="date"
             aria-label="Hasta"
-            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm"
+            className="rounded-xl border border-slate-100 bg-white px-3 py-2 text-sm"
             value={filters.hasta ?? ''}
             onChange={(e) => update({ hasta: e.target.value })}
           />
@@ -279,7 +279,7 @@ export function PedidosPage() {
           {(data) => (
             <>
               <DataTable columns={columns} rows={data.results} rowKey={(p) => p.id} emptyMessage="No hay pedidos con esos filtros." dimmed={pedidos.isPlaceholderData} />
-              <div className="flex items-center justify-between border-t border-slate-200 px-6 py-3 text-sm text-slate-500">
+              <div className="flex items-center justify-between border-t border-slate-100 px-6 py-3 text-sm text-slate-500">
                 <span>{data.count} pedidos</span>
                 <div className="flex items-center gap-2">
                   <button type="button" className={secondaryButtonClass + ' !px-3 !py-1.5'} disabled={!data.previous} onClick={() => update({ page: (filters.page ?? 1) - 1 })}>

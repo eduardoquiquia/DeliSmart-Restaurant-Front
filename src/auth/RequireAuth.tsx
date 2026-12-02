@@ -20,7 +20,7 @@ function ProfileError() {
   const queryClient = useQueryClient()
   return (
     <div role="alert" className="flex min-h-svh flex-col items-center justify-center gap-4 px-4 text-center">
-      <span className="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-brand">
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
         <AlertIcon />
       </span>
       <p className="font-heading text-lg font-bold text-slate-900">No pudimos cargar tu sesión</p>

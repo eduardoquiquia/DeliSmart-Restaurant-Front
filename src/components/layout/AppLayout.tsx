@@ -69,7 +69,7 @@ export function AppLayout() {
       />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onOpenMenu={() => setMobileOpen(true)} pendingWhatsapp={pending} />
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 pt-2 pb-10 sm:px-6 lg:px-8">
           <Outlet />
         </main>
       </div>
@@ -97,7 +97,7 @@ export function AppLayout() {
             type="button"
             onClick={closeToast}
             aria-label="Cerrar aviso"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
+            className="rounded-lg p-1 text-slate-400 hover:bg-canvas"
           >
             <CloseIcon className="size-4" />
           </button>

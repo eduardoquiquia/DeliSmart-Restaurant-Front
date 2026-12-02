@@ -79,7 +79,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <section className="space-y-3 rounded-xl border border-slate-200 p-4">
+        <section className="space-y-3 rounded-xl border border-slate-100 p-4">
           <h3 className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">Cliente y entrega</h3>
           <p className="font-semibold text-slate-900">{pedido.cliente.nombre || 'Sin nombre'}</p>
           <p className="text-sm text-slate-600">{formatPhone(pedido.cliente.telefono)}</p>
@@ -92,7 +92,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
               </span>
             )}
             {pedido.tiempo_estimado_min && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-red-50 px-2.5 py-1 font-semibold text-brand">
+              <span className="inline-flex items-center gap-1 rounded-full bg-brand-soft px-2.5 py-1 font-semibold text-brand">
                 <ClockIcon className="size-3.5" /> Entrega estimada: {pedido.tiempo_estimado_min} min
               </span>
             )}
@@ -109,7 +109,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
           )}
         </section>
 
-        <section className="space-y-3 rounded-xl border border-slate-200 p-4">
+        <section className="space-y-3 rounded-xl border border-slate-100 p-4">
           <h3 className="text-[11px] font-semibold tracking-widest text-slate-400 uppercase">Pago</h3>
           <dl className="space-y-1.5">
             <Row label="Método">{METODOS[pedido.metodo_pago]}</Row>
@@ -127,25 +127,25 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
             <button
               type="button"
               onClick={() => setZoom(true)}
-              className="group relative block w-full overflow-hidden rounded-lg border border-slate-200"
+              className="group relative block w-full overflow-hidden rounded-lg border border-slate-100"
             >
-              <img src={pedido.comprobante} alt="Comprobante de pago" className="h-44 w-full bg-slate-50 object-contain" />
+              <img src={pedido.comprobante} alt="Comprobante de pago" className="h-44 w-full bg-canvas object-contain" />
               <span className="absolute inset-x-0 bottom-0 bg-slate-900/60 py-1 text-xs font-semibold text-white opacity-0 transition-opacity group-hover:opacity-100">
                 Ver comprobante completo
               </span>
             </button>
           ) : (
-            <p className="flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-3 text-xs text-slate-500">
+            <p className="flex items-center gap-2 rounded-lg bg-canvas px-3 py-3 text-xs text-slate-500">
               <ImageIcon className="size-4" /> Sin comprobante adjunto
             </p>
           )}
         </section>
       </div>
 
-      <section className="rounded-xl border border-slate-200">
+      <section className="rounded-xl border border-slate-100">
         <table className="w-full text-sm">
           <thead>
-            <tr className="border-b border-slate-200 text-left text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
+            <tr className="border-b border-slate-100 text-left text-[11px] font-semibold tracking-widest text-slate-400 uppercase">
               <th className="px-4 py-2.5">Plato</th>
               <th className="px-4 py-2.5 text-right">Cant.</th>
               <th className="px-4 py-2.5 text-right">Subtotal</th>
@@ -163,7 +163,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
               </tr>
             ))}
           </tbody>
-          <tfoot className="border-t border-slate-200 text-sm">
+          <tfoot className="border-t border-slate-100 text-sm">
             <tr>
               <td colSpan={2} className="px-4 pt-2.5 text-right text-slate-500">Delivery</td>
               <td className="px-4 pt-2.5 text-right">{formatMoney(pedido.costo_delivery)}</td>
@@ -213,7 +213,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
       </div>
 
       {pedido.estado === 'cancelado' && pedido.motivo_cancelacion && (
-        <p className="rounded-lg bg-slate-50 px-3 py-2 text-sm text-slate-600">Motivo de cancelación: {pedido.motivo_cancelacion}</p>
+        <p className="rounded-lg bg-canvas px-3 py-2 text-sm text-slate-600">Motivo de cancelación: {pedido.motivo_cancelacion}</p>
       )}
 
       {showChat && pedido.conversacion && (
@@ -225,7 +225,7 @@ export function PedidoDetalle({ pedido, showChat = true }: { pedido: Detalle; sh
 
       <section>
         <h3 className="mb-2 text-[11px] font-semibold tracking-widest text-slate-400 uppercase">Historial</h3>
-        <ol className="space-y-2 border-l-2 border-slate-200 pl-4">
+        <ol className="space-y-2 border-l-2 border-slate-100 pl-4">
           {pedido.historial.map((paso, index) => (
             <li key={index} className="text-sm">
               <EstadoBadge estado={paso.estado} />

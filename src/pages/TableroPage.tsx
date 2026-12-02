@@ -33,7 +33,7 @@ function Tarjeta({ pedido, onOpen }: { pedido: Pedido; onOpen: () => void }) {
     pedido.estado === 'en_preparacion' && pedido.tiempo_estimado_min !== null && isOlderThan(pedido.creado_en, pedido.tiempo_estimado_min)
 
   return (
-    <article className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+    <article className="rounded-xl border border-slate-100 bg-white p-3.5 shadow-sm">
       <button type="button" onClick={onOpen} className="block w-full text-left">
         <div className="flex items-center justify-between gap-2">
           <p className="font-heading text-lg font-extrabold text-slate-900">#{pedido.numero}</p>
@@ -95,7 +95,7 @@ export function TableroPage() {
         {(data) => (
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
             {COLUMNAS.map(({ estado, hint, accent }) => (
-              <section key={estado} className={`flex min-h-64 flex-col rounded-2xl border border-t-4 border-slate-200 bg-slate-100/70 ${accent}`}>
+              <section key={estado} className={`flex min-h-64 flex-col rounded-2xl border border-t-4 border-slate-100 bg-slate-100/70 ${accent}`}>
                 <header className="flex items-center justify-between px-4 pt-3 pb-2">
                   <div>
                     <h2 className="text-sm font-bold text-slate-900">{ESTADOS[estado].label}</h2>

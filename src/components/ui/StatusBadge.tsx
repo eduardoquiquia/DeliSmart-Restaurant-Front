@@ -4,7 +4,7 @@ import type { EstadoPedido } from '../../lib/types'
 
 const STYLES: Record<Tone, string> = {
   green: 'bg-emerald-50 text-emerald-700',
-  red: 'bg-red-50 text-brand-dark',
+  red: 'bg-brand-soft text-brand-dark',
   amber: 'bg-amber-50 text-amber-700',
   blue: 'bg-sky-50 text-sky-700',
   violet: 'bg-violet-50 text-violet-700',

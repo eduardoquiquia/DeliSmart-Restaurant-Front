@@ -91,7 +91,7 @@ export function LoginPage() {
             </button>
           </form>
 
-          <p className="mt-6 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">
+          <p className="mt-6 rounded-xl bg-canvas p-4 text-sm text-slate-600">
             ¿Eres el dueño?{' '}
             <a href={`${LANDING_URL}/login`} className="font-semibold text-brand hover:text-brand-dark">
               Ingresa con tu cuenta DeliSmart

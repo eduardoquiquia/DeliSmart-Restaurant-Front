@@ -29,7 +29,7 @@ export function SsoPage() {
       <Logo />
       {error ? (
         <div role="alert" className="flex max-w-sm flex-col items-center gap-3">
-          <span className="flex size-12 items-center justify-center rounded-2xl bg-red-50 text-brand">
+          <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
             <AlertIcon />
           </span>
           <p className="font-heading text-lg font-bold text-slate-900">No pudimos iniciar tu sesión</p>
