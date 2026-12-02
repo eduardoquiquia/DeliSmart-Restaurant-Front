@@ -23,11 +23,16 @@ function PlatoModal({ plato, categorias, onClose }: { plato: Plato | null; categ
     disponible: plato?.disponible ?? true,
   })
   const [imagen, setImagen] = useState<File | null>(null)
+  const [imageUrl, setImageUrl] = useState(plato?.image_url ?? '')
+  const [modoImagen, setModoImagen] = useState<'url' | 'archivo'>(plato?.imagen && !plato?.image_url ? 'archivo' : 'url')
   const set = (patch: Partial<typeof values>) => setValues((current) => ({ ...current, ...patch }))
+  const vistaPrevia = modoImagen === 'url' ? imageUrl.trim() : imagen ? URL.createObjectURL(imagen) : plato?.imagen ?? ''
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault()
-    save.mutate({ id: plato?.id, values: toFormData({ ...values, imagen }) }, { onSuccess: onClose })
+    // Un enlace no ocupa disco; si se sube un archivo, el enlace anterior se descarta.
+    const imagenValues = modoImagen === 'url' ? { image_url: imageUrl.trim() } : { imagen, image_url: imagen ? '' : undefined }
+    save.mutate({ id: plato?.id, values: toFormData({ ...values, ...imagenValues }) }, { onSuccess: onClose })
   }
 
   return (
@@ -54,15 +59,48 @@ function PlatoModal({ plato, categorias, onClose }: { plato: Plato | null; categ
         <Field label="Alias para WhatsApp" hint="Separados por coma: cómo lo piden los clientes (ej. medio pollo, 1/2)." className="sm:col-span-2">
           <input className={inputClass} value={values.alias} onChange={(e) => set({ alias: e.target.value })} />
         </Field>
-        <Field label="Imagen">
-          <input
-            type="file"
-            accept="image/*"
-            className="mt-1.5 block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-red-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand"
-            onChange={(e) => setImagen(e.target.files?.[0] ?? null)}
-          />
-        </Field>
-        <label className="flex items-center gap-2 self-end pb-2 text-sm font-semibold text-slate-700">
+        <div className="sm:col-span-2">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-sm font-semibold text-slate-700">Imagen</span>
+            <div className="inline-flex rounded-lg bg-slate-100 p-0.5 text-xs font-semibold" role="tablist">
+              {(['url', 'archivo'] as const).map((modo) => (
+                <button
+                  key={modo}
+                  type="button"
+                  role="tab"
+                  aria-selected={modoImagen === modo}
+                  onClick={() => setModoImagen(modo)}
+                  className={`rounded-md px-3 py-1.5 ${modoImagen === modo ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}
+                >
+                  {modo === 'url' ? 'Pegar URL' : 'Subir archivo'}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-2 flex items-center gap-3">
+            <div className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-slate-100 text-slate-400">
+              {vistaPrevia ? <img src={vistaPrevia} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-6" />}
+            </div>
+            {modoImagen === 'url' ? (
+              <input
+                className={inputClass}
+                type="url"
+                placeholder="https://…/pollo.jpg"
+                value={imageUrl}
+                onChange={(e) => setImageUrl(e.target.value)}
+              />
+            ) : (
+              <input
+                type="file"
+                accept="image/*"
+                className="block w-full text-sm text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-red-50 file:px-3 file:py-2 file:text-sm file:font-semibold file:text-brand"
+                onChange={(e) => setImagen(e.target.files?.[0] ?? null)}
+              />
+            )}
+          </div>
+          <p className="mt-1.5 text-xs text-slate-500">Un enlace no ocupa espacio en el servidor. Si pegas uno, reemplaza la imagen subida.</p>
+        </div>
+        <label className="flex items-center gap-2 pb-2 text-sm font-semibold text-slate-700">
           <input type="checkbox" checked={values.disponible} onChange={(e) => set({ disponible: e.target.checked })} className="size-4 accent-brand" />
           Disponible para pedir
         </label>
@@ -203,7 +241,7 @@ export function CartaPage() {
               {data.map((plato) => (
                 <article key={plato.id} className={`flex overflow-hidden ${cardClass} ${plato.disponible ? '' : 'opacity-70'}`}>
                   <div className="flex w-28 shrink-0 items-center justify-center bg-slate-50 text-slate-300">
-                    {plato.imagen ? <img src={plato.imagen} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-8" />}
+                    {plato.image_url || plato.imagen ? <img src={plato.image_url || plato.imagen || ''} alt="" className="h-full w-full object-cover" /> : <ImageIcon className="size-8" />}
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col p-4">
                     <div className="flex items-start justify-between gap-2">

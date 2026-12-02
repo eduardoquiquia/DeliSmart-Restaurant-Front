@@ -40,6 +40,7 @@ export type Plato = {
   descripcion: string
   precio: string
   imagen: string | null
+  image_url: string
   disponible: boolean
   alias: string
 }
